@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradFinance - Smart Money Management for New Graduates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0284c7;
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .gap-3 {
+            gap: 12px;
+        }
+        
+        .gap-4 {
+            gap: 16px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-lg {
+            font-size: 18px;
+        }
+        
+        .text-xl {
+            font-size: 20px;
+        }
+        
+        .text-2xl {
+            font-size: 24px;
+        }
+        
+        .text-3xl {
+            font-size: 30px;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .text-gray-600 {
+            color: #6b7280;
+        }
+        
+        .text-gray-700 {
+            color: #374151;
+        }
+        
+        .text-gray-900 {
+            color: #111827;
+        }
+        
+        .text-blue-600 {
+            color: #2563eb;
+        }
+        
+        .text-green-600 {
+            color: #16a34a;
+        }
+        
+        .text-red-600 {
+            color: #dc2626;
+        }
+        
+        .text-yellow-600 {
+            color: #ca8a04;
+        }
+        
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+        
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+        
+        .mb-6 {
+            margin-bottom: 24px;
+        }
+        
+        .mt-4 {
+            margin-top: 16px;
+        }
+        
+        .mt-8 {
+            margin-top: 32px;
+        }
+        
+        .p-4 {
+            padding: 16px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .category-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .category-progress {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .category-progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+        
+        .nav-tab {
+            padding: 16px 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+        
+        .nav-tab:hover {
+            color: #0ea5e9;
+        }
+        
+        .emoji {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        
+        .health-score {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+        }
+        
+        .health-score svg {
+            transform: rotate(-90deg);
+        }
+        
+        .health-score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .tip-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+        
+        .tip-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .investment-calculator {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            outline: none;
+            margin: 8px 0;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .slider::-webkit-slider-track {
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+        }
+        
+        .slider::-moz-range-track {
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+        }
+        
+        .input-number {
+            width: 100px;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+            margin-left: 10px;
+        }
+        
+        .input-number:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .editable-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .editable-field input {
+            flex: 1;
+        }
+        
+        .goal-input {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .goal-input input {
+            flex: 1;
+        }
+        
+        .goal-list {
+            margin: 15px 0;
+        }
+        
+        .goal-item {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .remove-goal {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .goal-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            background: #f8f9fa;
+            transition: all 0.2s;
+        }
+        
+        .goal-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .goal-card.high-priority {
+            border-left: 4px solid #dc2626;
+        }
+        
+        .goal-card.medium-priority {
+            border-left: 4px solid #ca8a04;
+        }
+        
+        .goal-card.low-priority {
+            border-left: 4px solid #16a34a;
+        }
+        
+        .goal-progress {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .goal-progress-fill {
+            height: 100%;
+            background: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        
+        .goal-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        
+        .goal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .goal-actions button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .btn-edit {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .btn-update {
+            background: #16a34a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Onboarding Screen -->
+        <div id="onboarding" class="gradient-bg">
+            <div class="container">
+                <div class="card" style="max-width: 500px; margin: 0 auto;">
+                    <div id="onboarding-content">
+                        <!-- Step 1: Welcome -->
+                        <div id="step1" class="onboarding-step">
+                            <div class="text-center mb-6">
+                                <div class="emoji" style="font-size: 48px;">🎓</div>
+                                <h1 class="text-2xl font-bold mb-2">Welcome to GradFinance!</h1>
+                                <p class="text-gray-600">Let's set up your personalized financial plan</p>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block mb-2 font-semibold">What's your name?</label>
+                                <input type="text" id="userName" class="input-field" placeholder="Enter your name">
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Income -->
+                        <div id="step2" class="onboarding-step hidden">
+                            <div class="text-center mb-6">
+                                <div class="emoji" style="font-size: 48px;">💰</div>
+                                <h1 class="text-2xl font-bold mb-2">Your Income</h1>
+                                <p class="text-gray-600">Help us understand your financial situation</p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block mb-2 font-semibold">Annual Salary (after taxes)</label>
+                                <input type="number" id="userSalary" class="input-field" placeholder="50000">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block mb-2 font-semibold">Student Loan Debt</label>
+                                <input type="number" id="userLoans" class="input-field" placeholder="25000">
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Goals -->
+                        <div id="step3" class="onboarding-step hidden">
+                            <div class="text-center mb-6">
+                                <div class="emoji" style="font-size: 48px;">🎯</div>
+                                <h1 class="text-2xl font-bold mb-2">Your Goals</h1>
+                                <p class="text-gray-600">What do you want to achieve financially?</p>
+                            </div>
+                            <div class="goal-input">
+                                <input type="text" id="newGoal" class="input-field" placeholder="Enter a financial goal">
+                                <button class="btn btn-primary" onclick="addGoal()">Add Goal</button>
+                            </div>
+                            <div id="goals-list" class="goal-list">
+                                <!-- Goals will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>Step <span id="current-step">1</span> of 3</span>
+                                <span id="progress-percent">33%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between">
+                            <button id="back-btn" class="btn btn-secondary" onclick="previousStep()" disabled>Back</button>
+                            <button id="next-btn" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="main-app" class="hidden">
+            <!-- Header -->
+            <header style="background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px 0;">
+                <div class="container">
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-xl font-bold">GradFinance</h1>
+                        <span id="user-info" class="text-gray-600"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav style="background: white; border-bottom: 1px solid #e5e7eb;">
+                <div class="container">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" onclick="showTab('dashboard')">
+                            <span class="emoji">🏠</span> Dashboard
+                        </button>
+                        <button class="nav-tab" onclick="showTab('budget')">
+                            <span class="emoji">💰</span> Budget
+                        </button>
+                        <button class="nav-tab" onclick="showTab('investments')">
+                            <span class="emoji">📈</span> Investments
+                        </button>
+                        <button class="nav-tab" onclick="showTab('goals')">
+                            <span class="emoji">🎯</span> Goals
+                        </button>
+                        <button class="nav-tab" onclick="showTab('tips')">
+                            <span class="emoji">💡</span> Tips
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="container" style="padding-top: 24px;">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="tab-content">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-2">Welcome back, <span id="welcome-name"></span>! 👋</h1>
+                        <p class="text-gray-600">Here's your monthly money plan</p>
+                    </div>
+
+                    <!-- Financial Health Score -->
+                    <div class="card text-center">
+                        <h2 class="text-xl font-bold mb-4">Financial Health Score</h2>
+                        <div class="health-score">
+                            <svg width="120" height="120">
+                                <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle id="score-circle" cx="60" cy="60" r="50" stroke="#0ea5e9" stroke-width="8" 
+                                        fill="none" stroke-dasharray="314" stroke-dashoffset="314" 
+                                        style="transition: stroke-dashoffset 0.5s ease;"/>
+                            </svg>
+                            <div id="score-text" class="health-score-text">0</div>
+                        </div>
+                        <p id="score-message" class="text-gray-600 mb-4"></p>
+                        <div class="text-left" style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                            <h3 class="font-semibold mb-2">How is this score calculated?</h3>
+                            <p class="text-sm text-gray-700 mb-2">Your Financial Health Score (0-100) is based on:</p>
+                            <ul class="text-sm text-gray-700" style="list-style: disc; margin-left: 20px;">
+                                <li><strong>Savings Rate (0-30 points):</strong> How much you save vs. spend</li>
+                                <li><strong>Debt-to-Income Ratio (0-25 points):</strong> Your debt compared to income</li>
+                                <li><strong>Emergency Fund (0-25 points):</strong> Your emergency savings progress</li>
+                                <li><strong>Budget Adherence (0-20 points):</strong> How well you stick to your budget</li>
+                            </ul>
+                            <p class="text-sm text-gray-700 mt-2">Higher scores mean better financial health! 🎯</p>
+                        </div>
+                    </div>
+
+                    <!-- Editable Financial Info -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold mb-4">Financial Information</h3>
+                        <div class="editable-field">
+                            <label class="font-medium">Annual Salary:</label>
+                            <input type="number" id="editSalary" class="input-field" style="max-width: 200px;">
+                            <button class="btn btn-primary" onclick="updateSalary()">Update</button>
+                        </div>
+                        <div class="editable-field">
+                            <label class="font-medium">Student Loan Debt:</label>
+                            <input type="number" id="editLoans" class="input-field" style="max-width: 200px;">
+                            <button class="btn btn-primary" onclick="updateLoans()">Update</button>
+                        </div>
+                    </div>
+
+                    <!-- Budget Overview -->
+                    <div class="grid grid-4">
+                        <div class="card text-center">
+                            <div id="monthly-income" class="text-2xl font-bold text-blue-600">$0</div>
+                            <div class="text-sm text-gray-600">Monthly Income</div>
+                        </div>
+                        <div class="card text-center">
+                            <div id="total-budgeted" class="text-2xl font-bold text-gray-900">$0</div>
+                            <div class="text-sm text-gray-600">Total Budgeted</div>
+                        </div>
+                        <div class="card text-center">
+                            <div id="total-spent" class="text-2xl font-bold text-yellow-600">$0</div>
+                            <div class="text-sm text-gray-600">Total Spent</div>
+                        </div>
+                        <div class="card text-center">
+                            <div id="remaining" class="text-2xl font-bold text-green-600">$0</div>
+                            <div class="text-sm text-gray-600">Remaining</div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Goals -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold mb-4">
+                            <span class="emoji">🎯</span> Your Financial Goals
+                        </h3>
+                        <div id="goals-display" class="mb-4">
+                            <!-- Goals will be populated by JavaScript -->
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary" onclick="showTab('goals')">
+                                <span class="emoji">✏️</span> Manage Goals
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                        <div class="grid grid-4">
+                            <button class="btn btn-secondary" onclick="showTab('budget')">
+                                <div class="emoji">💰</div>
+                                <div>Budget</div>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showTab('investments')">
+                                <div class="emoji">📈</div>
+                                <div>Invest</div>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showTab('tips')">
+                                <div class="emoji">💡</div>
+                                <div>Learn</div>
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetApp()">
+                                <div class="emoji">🔄</div>
+                                <div>Reset</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Tab -->
+                <div id="budget-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">Budget Planner</h1>
+                        <div id="budget-overview" class="grid grid-4 mb-6">
+                            <!-- Budget overview will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="text-lg font-semibold mb-4">Budget Categories</h2>
+                        <div id="budget-categories">
+                            <!-- Budget categories will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investments Tab -->
+                <div id="investments-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">Investment Primer</h1>
+                        <p class="text-gray-600 mb-6">Start your investment journey with these beginner-friendly options.</p>
+                    </div>
+
+                    <!-- Emergency Fund -->
+                    <div class="card">
+                        <h2 class="text-xl font-semibold mb-4">
+                            <span class="emoji">🛡️</span> Emergency Fund
+                        </h2>
+                        <div class="grid grid-2 mb-4">
+                            <div class="text-center">
+                                <div id="emergency-saved" class="text-2xl font-bold text-blue-600">$0</div>
+                                <div class="text-sm text-gray-600">Currently Saved</div>
+                            </div>
+                            <div class="text-center">
+                                <div id="emergency-goal" class="text-2xl font-bold text-gray-900">$0</div>
+                                <div class="text-sm text-gray-600">Goal (3-6 months expenses)</div>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="emergency-progress" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Goal-Based Investment Recommendations -->
+                    <div class="card">
+                        <h2 class="text-xl font-semibold mb-4">
+                            <span class="emoji">🎯</span> Goal-Based Investment Strategy
+                        </h2>
+                        <div id="goal-investment-recommendations">
+                            <!-- Goal recommendations will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Investment Calculator -->
+                    <div class="card">
+                        <h2 class="text-xl font-semibold mb-4">
+                            <span class="emoji">📈</span> Investment Projection
+                        </h2>
+                        <div class="grid grid-2">
+                            <div>
+                                <label class="block mb-2 font-semibold">Monthly Contribution</label>
+                                <input type="range" id="monthly-contribution" class="slider" min="50" max="1000" value="200">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>$50</span>
+                                    <span id="contribution-value" class="font-semibold">$200</span>
+                                    <span>$1,000</span>
+                                </div>
+                                
+                                <label class="block mb-2 font-semibold mt-4">Investment Timeline</label>
+                                <input type="range" id="investment-years" class="slider" min="5" max="30" value="10">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>5 years</span>
+                                    <span id="years-value" class="font-semibold">10 years</span>
+                                    <span>30 years</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="investment-calculator">
+                                    <div id="projected-value" class="text-2xl font-bold text-green-600">$0</div>
+                                    <div class="text-sm text-green-800">Projected Value (7% annual return)</div>
+                                </div>
+                                <div class="investment-calculator">
+                                    <div id="total-invested" class="text-lg font-semibold text-gray-900">$0</div>
+                                    <div class="text-sm text-gray-600">Total Invested</div>
+                                </div>
+                                <div class="investment-calculator">
+                                    <div id="compound-growth" class="text-lg font-semibold text-blue-600">$0</div>
+                                    <div class="text-sm text-blue-800">Compound Growth</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals Tab -->
+                <div id="goals-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">
+                            <span class="emoji">🎯</span> Financial Goals Management
+                        </h1>
+                        <p class="text-gray-600">Track your progress and manage your financial objectives</p>
+                    </div>
+
+                    <!-- Add New Goal -->
+                    <div class="card">
+                        <h2 class="text-lg font-semibold mb-4">Add New Goal</h2>
+                        <div class="grid grid-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Goal Name</label>
+                                <input type="text" id="newGoalName" class="input-field" placeholder="e.g., Buy a car, Travel to Europe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Target Amount</label>
+                                <input type="number" id="newGoalAmount" class="input-field" placeholder="5000">
+                            </div>
+                        </div>
+                        <div class="grid grid-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Target Date</label>
+                                <input type="date" id="newGoalDate" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Priority</label>
+                                <select id="newGoalPriority" class="input-field">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="addNewGoal()">Add Goal</button>
+                    </div>
+
+                    <!-- Goals List -->
+                    <div class="card">
+                        <h2 class="text-lg font-semibold mb-4">Your Goals</h2>
+                        <div id="goals-list-container">
+                            <!-- Goals will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Tab -->
+                <div id="tips-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">
+                            <span class="emoji">💡</span> Financial Education Center
+                        </h1>
+                        <p class="text-gray-600">Learn essential money management skills for new graduates</p>
+                    </div>
+
+                    <div id="tips-container" class="grid grid-2">
+                        <!-- Tips will be populated by JavaScript -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let userData = {};
+        let budgetCategories = [];
+        let currentTab = 'dashboard';
+        let customGoals = [];
+        let financialGoals = []; // Enhanced goals with more details
+
+        // Financial tips
+        const financialTips = [
+            {
+                title: "What's Compound Interest?",
+                content: "Compound interest is when you earn interest on both your original investment AND the interest you've already earned. It's like a snowball effect - the longer you invest, the bigger it gets!",
+                icon: "📈"
+            },
+            {
+                title: "How to Avoid Lifestyle Creep",
+                content: "As your income grows, it's tempting to spend more. Instead, maintain your current lifestyle and invest the extra income. Your future self will thank you!",
+                icon: "💰"
+            },
+            {
+                title: "The 50/30/20 Rule",
+                content: "Allocate 50% of income to needs, 30% to wants, and 20% to savings and debt repayment. It's a simple framework to balance your finances.",
+                icon: "📊"
+            },
+            {
+                title: "Emergency Fund First",
+                content: "Before investing, build an emergency fund of 3-6 months of expenses. This protects you from unexpected financial shocks.",
+                icon: "🛡️"
+            }
+        ];
+
+        // Goal Management Functions
+        function convertGoalsToEnhanced() {
+            financialGoals = customGoals.map((goal, index) => {
+                const targetAmount = getGoalTargetAmount(goal);
+                const targetDate = getGoalTargetDate(goal);
+                
+                return {
+                    id: `goal-${Date.now()}-${index}`,
+                    name: goal,
+                    targetAmount: targetAmount,
+                    currentAmount: 0,
+                    targetDate: targetDate,
+                    priority: getGoalPriority(goal),
+                    createdAt: new Date(),
+                    category: getGoalCategory(goal)
+                };
+            });
+        }
+
+        function getGoalTargetAmount(goalName) {
+            const goalLower = goalName.toLowerCase();
+            if (goalLower.includes('emergency') || goalLower.includes('fund')) return userData.salary * 0.1;
+            if (goalLower.includes('car')) return 15000;
+            if (goalLower.includes('house') || goalLower.includes('home')) return 50000;
+            if (goalLower.includes('travel')) return 3000;
+            if (goalLower.includes('loan') || goalLower.includes('debt')) return userData.studentLoans;
+            if (goalLower.includes('invest')) return 10000;
+            return 5000; // Default amount
+        }
+
+        function getGoalTargetDate(goalName) {
+            const goalLower = goalName.toLowerCase();
+            const today = new Date();
+            if (goalLower.includes('emergency') || goalLower.includes('fund')) {
+                return new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+            }
+            if (goalLower.includes('car')) {
+                return new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
+            }
+            if (goalLower.includes('house') || goalLower.includes('home')) {
+                return new Date(today.getFullYear() + 5, today.getMonth(), today.getDate());
+            }
+            if (goalLower.includes('travel')) {
+                return new Date(today.getFullYear() + 1, today.getMonth() + 6, today.getDate());
+            }
+            if (goalLower.includes('loan') || goalLower.includes('debt')) {
+                return new Date(today.getFullYear() + 3, today.getMonth(), today.getDate());
+            }
+            return new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
+        }
+
+        function getGoalPriority(goalName) {
+            const goalLower = goalName.toLowerCase();
+            if (goalLower.includes('emergency') || goalLower.includes('fund') || goalLower.includes('loan')) return 'high';
+            if (goalLower.includes('invest') || goalLower.includes('house')) return 'medium';
+            return 'low';
+        }
+
+        function getGoalCategory(goalName) {
+            const goalLower = goalName.toLowerCase();
+            if (goalLower.includes('emergency') || goalLower.includes('fund')) return 'emergency';
+            if (goalLower.includes('loan') || goalLower.includes('debt')) return 'debt';
+            if (goalLower.includes('invest')) return 'investment';
+            if (goalLower.includes('house') || goalLower.includes('home')) return 'housing';
+            if (goalLower.includes('car')) return 'transportation';
+            if (goalLower.includes('travel')) return 'lifestyle';
+            return 'other';
+        }
+
+        function addNewGoal() {
+            const name = document.getElementById('newGoalName').value.trim();
+            const amount = parseInt(document.getElementById('newGoalAmount').value);
+            const date = document.getElementById('newGoalDate').value;
+            const priority = document.getElementById('newGoalPriority').value;
+
+            if (name && amount > 0 && date) {
+                const newGoal = {
+                    id: `goal-${Date.now()}`,
+                    name: name,
+                    targetAmount: amount,
+                    currentAmount: 0,
+                    targetDate: new Date(date),
+                    priority: priority,
+                    createdAt: new Date(),
+                    category: 'custom'
+                };
+
+                financialGoals.push(newGoal);
+                updateGoalsDisplay();
+                updateGoalsList();
+                
+                // Clear form
+                document.getElementById('newGoalName').value = '';
+                document.getElementById('newGoalAmount').value = '';
+                document.getElementById('newGoalDate').value = '';
+                document.getElementById('newGoalPriority').value = 'medium';
+                
+                alert('Goal added successfully!');
+            } else {
+                alert('Please fill in all fields with valid values.');
+            }
+        }
+
+        function updateGoalProgress(goalId) {
+            const goal = financialGoals.find(g => g.id === goalId);
+            // Try to get input from both dashboard and goals tab
+            const dashboardInput = document.getElementById(`dashboard-goal-input-${goalId}`);
+            const goalsTabInput = document.getElementById(`goal-input-${goalId}`);
+            const inputElement = dashboardInput || goalsTabInput;
+            
+            if (goal && inputElement) {
+                const newAmount = parseInt(inputElement.value) || 0;
+                goal.currentAmount = Math.min(newAmount, goal.targetAmount);
+                
+                // Update all displays
+                updateGoalsDisplay();
+                updateGoalsList();
+                updateDashboard();
+                
+                // Show success message
+                const goalName = goal.name;
+                const progress = ((goal.currentAmount / goal.targetAmount) * 100).toFixed(1);
+                alert(`Updated ${goalName}! Progress: ${progress}% ($${goal.currentAmount.toLocaleString()} / $${goal.targetAmount.toLocaleString()})`);
+            }
+        }
+
+        function addMoneyToGoal(goalId, amount) {
+            const goal = financialGoals.find(g => g.id === goalId);
+            if (goal) {
+                const newAmount = Math.min(goal.currentAmount + amount, goal.targetAmount);
+                goal.currentAmount = newAmount;
+                
+                // Update input fields
+                const dashboardInput = document.getElementById(`dashboard-goal-input-${goalId}`);
+                const goalsTabInput = document.getElementById(`goal-input-${goalId}`);
+                if (dashboardInput) dashboardInput.value = goal.currentAmount;
+                if (goalsTabInput) goalsTabInput.value = goal.currentAmount;
+                
+                // Update all displays
+                updateGoalsDisplay();
+                updateGoalsList();
+                updateDashboard();
+                
+                // Show success message
+                const goalName = goal.name;
+                const progress = ((goal.currentAmount / goal.targetAmount) * 100).toFixed(1);
+                const remaining = goal.targetAmount - goal.currentAmount;
+                
+                if (goal.currentAmount >= goal.targetAmount) {
+                    alert(`🎉 Congratulations! You've completed your goal: ${goalName}!`);
+                } else {
+                    alert(`Added $${amount.toLocaleString()} to ${goalName}! Progress: ${progress}% ($${goal.currentAmount.toLocaleString()} / $${goal.targetAmount.toLocaleString()})\nRemaining: $${remaining.toLocaleString()}`);
+                }
+            }
+        }
+
+        function deleteGoal(goalId) {
+            if (confirm('Are you sure you want to delete this goal?')) {
+                financialGoals = financialGoals.filter(g => g.id !== goalId);
+                updateGoalsDisplay();
+                updateGoalsList();
+            }
+        }
+
+        function updateGoalsDisplay() {
+            const container = document.getElementById('goals-display');
+            if (!container) return;
+
+            if (financialGoals.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 text-center">No goals set yet. Add some goals to track your progress!</p>';
+                return;
+            }
+
+            // Show top 3 goals on dashboard
+            const topGoals = financialGoals
+                .sort((a, b) => {
+                    const priorityOrder = { high: 3, medium: 2, low: 1 };
+                    return priorityOrder[b.priority] - priorityOrder[a.priority];
+                })
+                .slice(0, 3);
+
+            container.innerHTML = topGoals.map(goal => {
+                const progress = (goal.currentAmount / goal.targetAmount) * 100;
+                const daysLeft = Math.ceil((goal.targetDate - new Date()) / (1000 * 60 * 60 * 24));
+                const monthlyNeeded = daysLeft > 0 ? (goal.targetAmount - goal.currentAmount) / (daysLeft / 30) : 0;
+
+                return `
+                    <div class="goal-card ${goal.priority}-priority">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold">${goal.name}</h4>
+                            <span class="text-sm px-2 py-1 rounded-full ${goal.priority === 'high' ? 'bg-red-100 text-red-800' : goal.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                                ${goal.priority}
+                            </span>
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            $${goal.currentAmount.toLocaleString()} / $${goal.targetAmount.toLocaleString()}
+                        </div>
+                        <div class="goal-progress">
+                            <div class="goal-progress-fill" style="width: ${Math.min(progress, 100)}%"></div>
+                        </div>
+                        <div class="goal-stats">
+                            <span>${progress.toFixed(1)}% complete</span>
+                            <span>${daysLeft > 0 ? `${daysLeft} days left` : 'Overdue'}</span>
+                        </div>
+                        ${monthlyNeeded > 0 ? `<div class="text-xs text-gray-500 mt-1">Need $${Math.round(monthlyNeeded).toLocaleString()}/month</div>` : ''}
+                        <div class="goal-actions" style="margin-top: 8px;">
+                            <input type="number" 
+                                   id="dashboard-goal-input-${goal.id}"
+                                   placeholder="Current amount" 
+                                   class="input-field" 
+                                   style="max-width: 100px; margin-right: 8px; font-size: 12px; padding: 4px 8px;"
+                                   value="${goal.currentAmount}">
+                            <button class="btn-update" onclick="updateGoalProgress('${goal.id}')" style="padding: 4px 8px; font-size: 12px;">Update</button>
+                            <button class="btn-update" onclick="addMoneyToGoal('${goal.id}', 100)" style="padding: 4px 8px; font-size: 12px; background: #16a34a;">+$100</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateGoalsList() {
+            const container = document.getElementById('goals-list-container');
+            if (!container) return;
+
+            if (financialGoals.length === 0) {
+                container.innerHTML = '<p class="text-gray-600 text-center">No goals set yet. Add your first goal above!</p>';
+                return;
+            }
+
+            container.innerHTML = financialGoals.map(goal => {
+                const progress = (goal.currentAmount / goal.targetAmount) * 100;
+                const daysLeft = Math.ceil((goal.targetDate - new Date()) / (1000 * 60 * 60 * 24));
+                const monthlyNeeded = daysLeft > 0 ? (goal.targetAmount - goal.currentAmount) / (daysLeft / 30) : 0;
+
+                return `
+                    <div class="goal-card ${goal.priority}-priority">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold">${goal.name}</h4>
+                            <span class="text-sm px-2 py-1 rounded-full ${goal.priority === 'high' ? 'bg-red-100 text-red-800' : goal.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                                ${goal.priority}
+                            </span>
+                        </div>
+                        <div class="text-sm text-gray-600 mb-2">
+                            $${goal.currentAmount.toLocaleString()} / $${goal.targetAmount.toLocaleString()}
+                        </div>
+                        <div class="goal-progress">
+                            <div class="goal-progress-fill" style="width: ${Math.min(progress, 100)}%"></div>
+                        </div>
+                        <div class="goal-stats">
+                            <span>${progress.toFixed(1)}% complete</span>
+                            <span>${daysLeft > 0 ? `${daysLeft} days left` : 'Overdue'}</span>
+                        </div>
+                        ${monthlyNeeded > 0 ? `<div class="text-xs text-gray-500 mt-1">Need $${Math.round(monthlyNeeded).toLocaleString()}/month</div>` : ''}
+                        <div class="goal-actions">
+                            <input type="number" 
+                                   id="goal-input-${goal.id}"
+                                   placeholder="Current amount" 
+                                   class="input-field" 
+                                   style="max-width: 120px; margin-right: 8px;"
+                                   value="${goal.currentAmount}">
+                            <button class="btn-update" onclick="updateGoalProgress('${goal.id}')">Update</button>
+                            <button class="btn-update" onclick="addMoneyToGoal('${goal.id}', 100)" style="background: #16a34a;">+$100</button>
+                            <button class="btn-update" onclick="addMoneyToGoal('${goal.id}', 500)" style="background: #16a34a;">+$500</button>
+                            <button class="btn-delete" onclick="deleteGoal('${goal.id}')">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize the app
+        function init() {
+            setupInvestmentCalculator();
+            populateTips();
+        }
+
+        // Add custom goal
+        function addGoal() {
+            const input = document.getElementById('newGoal');
+            const goal = input.value.trim();
+            
+            if (goal && !customGoals.includes(goal)) {
+                customGoals.push(goal);
+                input.value = '';
+                updateGoalsList();
+            }
+        }
+
+        // Update goals list display
+        function updateGoalsList() {
+            const container = document.getElementById('goals-list');
+            container.innerHTML = '';
+            
+            customGoals.forEach((goal, index) => {
+                const goalDiv = document.createElement('div');
+                goalDiv.className = 'goal-item';
+                goalDiv.innerHTML = `
+                    <span>${goal}</span>
+                    <button class="remove-goal" onclick="removeGoal(${index})">Remove</button>
+                `;
+                container.appendChild(goalDiv);
+            });
+        }
+
+        // Remove goal
+        function removeGoal(index) {
+            customGoals.splice(index, 1);
+            updateGoalsList();
+        }
+
+        // Onboarding navigation
+        function nextStep() {
+            if (validateStep()) {
+                if (currentStep < 3) {
+                    currentStep++;
+                    updateOnboardingUI();
+                } else {
+                    completeOnboarding();
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateOnboardingUI();
+            }
+        }
+
+        function validateStep() {
+            switch (currentStep) {
+                case 1:
+                    return document.getElementById('userName').value.trim() !== '';
+                case 2:
+                    return document.getElementById('userSalary').value > 0;
+                case 3:
+                    return customGoals.length > 0;
+                default:
+                    return false;
+            }
+        }
+
+        function updateOnboardingUI() {
+            // Hide all steps
+            document.querySelectorAll('.onboarding-step').forEach(step => {
+                step.classList.add('hidden');
+            });
+            
+            // Show current step
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            
+            // Update progress
+            const progress = (currentStep / 3) * 100;
+            document.getElementById('current-step').textContent = currentStep;
+            document.getElementById('progress-percent').textContent = Math.round(progress) + '%';
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            // Update buttons
+            document.getElementById('back-btn').disabled = currentStep === 1;
+            document.getElementById('next-btn').textContent = currentStep === 3 ? 'Complete Setup' : 'Next';
+        }
+
+        function completeOnboarding() {
+            // Collect user data
+            userData = {
+                name: document.getElementById('userName').value,
+                salary: parseInt(document.getElementById('userSalary').value),
+                studentLoans: parseInt(document.getElementById('userLoans').value) || 0,
+                goals: customGoals
+            };
+
+            // Convert simple goals to enhanced goals
+            convertGoalsToEnhanced();
+
+            // Generate budget categories
+            generateBudgetCategories();
+            
+            // Show main app
+            document.getElementById('onboarding').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            
+            // Update dashboard
+            updateDashboard();
+        }
+
+        function generateBudgetCategories() {
+            const baseCategories = [
+                { id: 'housing', name: 'Housing', percentage: 0.30, color: '#3B82F6', icon: '🏠' },
+                { id: 'food', name: 'Food', percentage: 0.15, color: '#10B981', icon: '🍽️' },
+                { id: 'transportation', name: 'Transportation', percentage: 0.10, color: '#F59E0B', icon: '🚗' },
+                { id: 'entertainment', name: 'Entertainment', percentage: 0.10, color: '#8B5CF6', icon: '🎬' },
+                { id: 'utilities', name: 'Utilities', percentage: 0.05, color: '#EF4444', icon: '⚡' },
+                { id: 'healthcare', name: 'Healthcare', percentage: 0.05, color: '#06B6D4', icon: '🏥' },
+                { id: 'shopping', name: 'Shopping', percentage: 0.10, color: '#F97316', icon: '🛍️' },
+                { id: 'savings', name: 'Savings', percentage: 0.15, color: '#22C55E', icon: '💰' }
+            ];
+            
+            budgetCategories = baseCategories.map(cat => ({
+                ...cat,
+                budgeted: Math.round(userData.salary * cat.percentage),
+                spent: Math.round(userData.salary * cat.percentage * 0.7)
+            }));
+        }
+
+        function addCustomCategory() {
+            const categoryName = document.getElementById('newCategoryName').value.trim();
+            const categoryIcon = document.getElementById('newCategoryIcon').value.trim();
+            
+            if (categoryName && !budgetCategories.find(cat => cat.name.toLowerCase() === categoryName.toLowerCase())) {
+                const newCategory = {
+                    id: 'custom-' + Date.now(),
+                    name: categoryName,
+                    icon: categoryIcon || '📁',
+                    color: getRandomColor(),
+                    budgeted: 0,
+                    spent: 0,
+                    percentage: 0
+                };
+                
+                budgetCategories.push(newCategory);
+                updateBudgetTab();
+                document.getElementById('newCategoryName').value = '';
+                document.getElementById('newCategoryIcon').value = '';
+            }
+        }
+
+        function removeCategory(categoryId) {
+            budgetCategories = budgetCategories.filter(cat => cat.id !== categoryId);
+            updateBudgetTab();
+        }
+
+        function updateCategoryBudget(categoryId, newBudget) {
+            const category = budgetCategories.find(cat => cat.id === categoryId);
+            if (category) {
+                category.budgeted = newBudget;
+                
+                // Update the display values without recreating the DOM
+                updateCategoryDisplay(categoryId);
+                updateDashboard();
+            }
+        }
+
+        function updateCategorySpent(categoryId, newSpent) {
+            const category = budgetCategories.find(cat => cat.id === categoryId);
+            if (category) {
+                category.spent = newSpent;
+                
+                // Update the display values without recreating the DOM
+                updateCategoryDisplay(categoryId);
+                updateDashboard();
+            }
+        }
+
+        function updateCategoryDisplay(categoryId) {
+            const category = budgetCategories.find(cat => cat.id === categoryId);
+            if (!category) return;
+            
+            const progress = category.budgeted > 0 ? (category.spent / category.budgeted) * 100 : 0;
+            const remaining = category.budgeted - category.spent;
+            
+            // Update the category info text
+            const categoryElement = document.querySelector(`[data-category-id="${categoryId}"]`);
+            if (categoryElement) {
+                const infoText = categoryElement.querySelector('.category-info');
+                if (infoText) {
+                    infoText.innerHTML = `
+                        Budgeted: $${category.budgeted.toLocaleString()} • 
+                        Spent: $${category.spent.toLocaleString()} • 
+                        <span class="${remaining >= 0 ? 'text-green-600' : 'text-red-600'}">
+                            Remaining: $${remaining.toLocaleString()}
+                        </span>
+                    `;
+                }
+                
+                // Update progress bar
+                const progressFill = categoryElement.querySelector('.category-progress-fill');
+                if (progressFill) {
+                    progressFill.style.width = `${Math.min(progress, 100)}%`;
+                }
+                
+                // Update percentage text
+                const percentageText = categoryElement.querySelector('.percentage-text');
+                if (percentageText) {
+                    percentageText.textContent = `${progress.toFixed(1)}% used`;
+                }
+            }
+            
+            // Update budget overview
+            updateBudgetOverview();
+        }
+
+        function updateBudgetOverview() {
+            const totalBudgeted = budgetCategories.reduce((sum, cat) => sum + cat.budgeted, 0);
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const remaining = totalBudgeted - totalSpent;
+            
+            const overview = document.getElementById('budget-overview');
+            if (overview) {
+                overview.innerHTML = `
+                    <div class="card text-center">
+                        <div class="text-2xl font-bold text-blue-600">$${(userData.salary / 12).toLocaleString()}</div>
+                        <div class="text-sm text-gray-600">Monthly Income</div>
+                    </div>
+                    <div class="card text-center">
+                        <div class="text-2xl font-bold text-gray-900">$${totalBudgeted.toLocaleString()}</div>
+                        <div class="text-sm text-gray-600">Total Budgeted</div>
+                    </div>
+                    <div class="card text-center">
+                        <div class="text-2xl font-bold text-yellow-600">$${totalSpent.toLocaleString()}</div>
+                        <div class="text-sm text-gray-600">Total Spent</div>
+                    </div>
+                    <div class="card text-center">
+                        <div class="text-2xl font-bold ${remaining >= 0 ? 'text-green-600' : 'text-red-600'}">$${remaining.toLocaleString()}</div>
+                        <div class="text-sm text-gray-600">Remaining</div>
+                    </div>
+                `;
+            }
+        }
+
+        function getRandomColor() {
+            const colors = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EF4444', '#06B6D4', '#F97316', '#22C55E', '#EC4899', '#84CC16'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function updateDashboard() {
+            // Update user info
+            document.getElementById('welcome-name').textContent = userData.name;
+            document.getElementById('user-info').textContent = `${userData.name} • $${userData.salary.toLocaleString()}/year`;
+            
+            // Update editable fields
+            document.getElementById('editSalary').value = userData.salary;
+            document.getElementById('editLoans').value = userData.studentLoans;
+            
+            // Calculate totals
+            const totalBudgeted = budgetCategories.reduce((sum, cat) => sum + cat.budgeted, 0);
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const remaining = totalBudgeted - totalSpent;
+            
+            // Update overview
+            document.getElementById('monthly-income').textContent = `$${(userData.salary / 12).toLocaleString()}`;
+            document.getElementById('total-budgeted').textContent = `$${totalBudgeted.toLocaleString()}`;
+            document.getElementById('total-spent').textContent = `$${totalSpent.toLocaleString()}`;
+            document.getElementById('remaining').textContent = `$${remaining.toLocaleString()}`;
+            
+            // Calculate and display health score
+            const healthScore = calculateHealthScore();
+            updateHealthScore(healthScore);
+            
+            // Update emergency fund
+            updateEmergencyFund();
+            
+            // Update goals display
+            updateGoalsDisplay();
+        }
+
+        function updateSalary() {
+            const newSalary = parseInt(document.getElementById('editSalary').value);
+            if (newSalary > 0) {
+                userData.salary = newSalary;
+                generateBudgetCategories();
+                updateDashboard();
+                alert('Salary updated successfully!');
+            }
+        }
+
+        function updateLoans() {
+            const newLoans = parseInt(document.getElementById('editLoans').value) || 0;
+            userData.studentLoans = newLoans;
+            updateDashboard();
+            alert('Student loan debt updated successfully!');
+        }
+
+        function calculateHealthScore() {
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const savings = userData.salary - totalSpent;
+            const savingsRate = (savings / userData.salary) * 100;
+            const debtToIncome = (userData.studentLoans / userData.salary) * 100;
+            
+            let score = 0;
+            score += Math.min(savingsRate * 0.3, 30); // Savings rate (0-30 points)
+            score += Math.max(25 - (debtToIncome * 0.25), 0); // Debt to income (0-25 points)
+            score += 25; // Emergency fund (assume 25 points for now)
+            score += 20; // Budget adherence (assume 20 points for now)
+            
+            // Add goal progress bonus (0-10 points)
+            if (financialGoals.length > 0) {
+                const totalGoalProgress = financialGoals.reduce((sum, goal) => {
+                    return sum + (goal.currentAmount / goal.targetAmount);
+                }, 0);
+                const averageGoalProgress = totalGoalProgress / financialGoals.length;
+                score += Math.min(averageGoalProgress * 10, 10); // Up to 10 points for goal progress
+            }
+            
+            return Math.round(Math.min(score, 100));
+        }
+
+        function updateHealthScore(score) {
+            const circle = document.getElementById('score-circle');
+            const text = document.getElementById('score-text');
+            const message = document.getElementById('score-message');
+            
+            const circumference = 2 * Math.PI * 50; // radius = 50
+            const offset = circumference - (score / 100) * circumference;
+            
+            circle.style.strokeDashoffset = offset;
+            text.textContent = score;
+            
+            if (score >= 80) {
+                circle.style.stroke = '#16a34a';
+                text.style.color = '#16a34a';
+                message.textContent = "Excellent! You're on track for financial success.";
+            } else if (score >= 60) {
+                circle.style.stroke = '#ca8a04';
+                text.style.color = '#ca8a04';
+                message.textContent = "Good progress! A few adjustments can boost your score.";
+            } else {
+                circle.style.stroke = '#dc2626';
+                text.style.color = '#dc2626';
+                message.textContent = "Let's work on building better financial habits together.";
+            }
+        }
+
+        function updateEmergencyFund() {
+            const emergencyGoal = userData.salary * 0.1; // 10% of salary
+            const emergencySaved = emergencyGoal * 0.3; // 30% of goal saved
+            const progress = (emergencySaved / emergencyGoal) * 100;
+            
+            document.getElementById('emergency-saved').textContent = `$${emergencySaved.toLocaleString()}`;
+            document.getElementById('emergency-goal').textContent = `$${emergencyGoal.toLocaleString()}`;
+            document.getElementById('emergency-progress').style.width = Math.min(progress, 100) + '%';
+        }
+
+        function updateGoalInvestmentRecommendations() {
+            const container = document.getElementById('goal-investment-recommendations');
+            if (!container) return;
+
+            if (financialGoals.length === 0) {
+                container.innerHTML = '<p class="text-gray-600">Set up your financial goals to get personalized investment recommendations!</p>';
+                return;
+            }
+
+            const investmentGoals = financialGoals.filter(goal => 
+                goal.category === 'investment' || 
+                goal.name.toLowerCase().includes('invest') ||
+                goal.name.toLowerCase().includes('retirement')
+            );
+
+            const longTermGoals = financialGoals.filter(goal => {
+                const daysLeft = Math.ceil((goal.targetDate - new Date()) / (1000 * 60 * 60 * 24));
+                return daysLeft > 365; // More than 1 year
+            });
+
+            let recommendations = '';
+
+            if (investmentGoals.length > 0) {
+                recommendations += `
+                    <div class="mb-4 p-4 bg-blue-50 rounded-lg">
+                        <h3 class="font-semibold text-blue-900 mb-2">📈 Investment Goals</h3>
+                        <p class="text-sm text-blue-800 mb-2">You have ${investmentGoals.length} investment-related goal(s). Consider:</p>
+                        <ul class="text-sm text-blue-800 list-disc list-inside">
+                            <li>Start with low-cost index funds (S&P 500, Total Stock Market)</li>
+                            <li>Consider a Roth IRA for tax-free growth</li>
+                            <li>Automate monthly contributions</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            if (longTermGoals.length > 0) {
+                const totalLongTermNeeded = longTermGoals.reduce((sum, goal) => sum + (goal.targetAmount - goal.currentAmount), 0);
+                const monthlyNeeded = totalLongTermNeeded / 12; // Simplified calculation
+                
+                recommendations += `
+                    <div class="mb-4 p-4 bg-green-50 rounded-lg">
+                        <h3 class="font-semibold text-green-900 mb-2">🎯 Long-term Goals Strategy</h3>
+                        <p class="text-sm text-green-800 mb-2">You have ${longTermGoals.length} long-term goal(s) requiring $${totalLongTermNeeded.toLocaleString()} total.</p>
+                        <p class="text-sm text-green-800">Recommended monthly investment: <strong>$${Math.round(monthlyNeeded).toLocaleString()}</strong></p>
+                    </div>
+                `;
+            }
+
+            const highPriorityGoals = financialGoals.filter(goal => goal.priority === 'high');
+            if (highPriorityGoals.length > 0) {
+                recommendations += `
+                    <div class="mb-4 p-4 bg-red-50 rounded-lg">
+                        <h3 class="font-semibold text-red-900 mb-2">⚠️ High Priority Goals</h3>
+                        <p class="text-sm text-red-800 mb-2">Focus on these ${highPriorityGoals.length} high-priority goal(s) first:</p>
+                        <ul class="text-sm text-red-800 list-disc list-inside">
+                            ${highPriorityGoals.map(goal => `<li>${goal.name} - $${goal.targetAmount.toLocaleString()}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            if (recommendations === '') {
+                recommendations = '<p class="text-gray-600">Complete your goal setup to get personalized investment recommendations!</p>';
+            }
+
+            container.innerHTML = recommendations;
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+            
+            // Add active class to selected nav tab
+            event.target.classList.add('active');
+            
+            currentTab = tabName;
+            
+            // Update tab content if needed
+            if (tabName === 'budget') {
+                updateBudgetTab();
+            } else if (tabName === 'goals') {
+                updateGoalsList();
+            } else if (tabName === 'investments') {
+                updateGoalInvestmentRecommendations();
+            } else if (tabName === 'tips') {
+                populateTips();
+            }
+        }
+
+        function updateBudgetTab() {
+            const totalBudgeted = budgetCategories.reduce((sum, cat) => sum + cat.budgeted, 0);
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const remaining = totalBudgeted - totalSpent;
+            
+            // Update budget overview
+            const overview = document.getElementById('budget-overview');
+            overview.innerHTML = `
+                <div class="card text-center">
+                    <div class="text-2xl font-bold text-blue-600">$${(userData.salary / 12).toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Monthly Income</div>
+                </div>
+                <div class="card text-center">
+                    <div class="text-2xl font-bold text-gray-900">$${totalBudgeted.toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Total Budgeted</div>
+                </div>
+                <div class="card text-center">
+                    <div class="text-2xl font-bold text-yellow-600">$${totalSpent.toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Total Spent</div>
+                </div>
+                <div class="card text-center">
+                    <div class="text-2xl font-bold ${remaining >= 0 ? 'text-green-600' : 'text-red-600'}">$${remaining.toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Remaining</div>
+                </div>
+            `;
+            
+            // Add custom category section
+            const container = document.getElementById('budget-categories');
+            container.innerHTML = `
+                <div class="card mb-6">
+                    <h3 class="text-lg font-semibold mb-4">Add Custom Category</h3>
+                    <div class="flex gap-3 mb-4">
+                        <input type="text" id="newCategoryName" class="input-field" placeholder="Category name (e.g., Gym, Coffee, etc.)">
+                        <input type="text" id="newCategoryIcon" class="input-field" placeholder="Icon (e.g., 🏋️, ☕)" style="max-width: 150px;">
+                        <button class="btn btn-primary" onclick="addCustomCategory()">Add Category</button>
+                    </div>
+                </div>
+            `;
+            
+            // Update budget categories with sliders
+            budgetCategories.forEach(category => {
+                const progress = category.budgeted > 0 ? (category.spent / category.budgeted) * 100 : 0;
+                const remaining = category.budgeted - category.spent;
+                
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category-item';
+                categoryDiv.setAttribute('data-category-id', category.id);
+                categoryDiv.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="emoji">${category.icon}</span>
+                            <div>
+                                <h3 class="font-semibold">${category.name}</h3>
+                                <div class="category-info text-sm text-gray-600">
+                                    Budgeted: $${category.budgeted.toLocaleString()} • 
+                                    Spent: $${category.spent.toLocaleString()} • 
+                                    <span class="${remaining >= 0 ? 'text-green-600' : 'text-red-600'}">
+                                        Remaining: $${remaining.toLocaleString()}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="removeCategory('${category.id}')" style="padding: 8px 12px; font-size: 12px;">Remove</button>
+                    </div>
+                    
+                    <div class="grid grid-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Budget Allocation</label>
+                            <div class="slider-container">
+                                <input type="range" 
+                                       class="slider" 
+                                       min="0" 
+                                       max="${userData.salary}" 
+                                       value="${category.budgeted}"
+                                       oninput="updateCategoryBudget('${category.id}', parseInt(this.value))"
+                                       id="budget-slider-${category.id}">
+                                <input type="number" 
+                                       class="input-number" 
+                                       min="0" 
+                                       max="${userData.salary}" 
+                                       value="${category.budgeted}"
+                                       oninput="updateCategoryBudget('${category.id}', parseInt(this.value))"
+                                       id="budget-input-${category.id}">
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-600 mt-1">
+                                <span>$0</span>
+                                <span class="font-medium">$${category.budgeted.toLocaleString()}</span>
+                                <span>$${userData.salary.toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Amount Spent</label>
+                            <div class="slider-container">
+                                <input type="range" 
+                                       class="slider" 
+                                       min="0" 
+                                       max="${Math.max(category.budgeted, category.spent)}" 
+                                       value="${category.spent}"
+                                       oninput="updateCategorySpent('${category.id}', parseInt(this.value))"
+                                       id="spent-slider-${category.id}">
+                                <input type="number" 
+                                       class="input-number" 
+                                       min="0" 
+                                       max="${Math.max(category.budgeted, category.spent)}" 
+                                       value="${category.spent}"
+                                       oninput="updateCategorySpent('${category.id}', parseInt(this.value))"
+                                       id="spent-input-${category.id}">
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-600 mt-1">
+                                <span>$0</span>
+                                <span class="font-medium">$${category.spent.toLocaleString()}</span>
+                                <span>$${Math.max(category.budgeted, category.spent).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-progress">
+                        <div class="category-progress-fill" style="width: ${Math.min(progress, 100)}%; background-color: ${category.color}"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-600 mt-1">
+                        <span>0%</span>
+                        <span class="percentage-text font-medium">${progress.toFixed(1)}% used</span>
+                        <span>100%</span>
+                    </div>
+                `;
+                container.appendChild(categoryDiv);
+            });
+        }
+
+        function setupInvestmentCalculator() {
+            const contributionSlider = document.getElementById('monthly-contribution');
+            const yearsSlider = document.getElementById('investment-years');
+            
+            if (contributionSlider && yearsSlider) {
+                contributionSlider.addEventListener('input', updateInvestmentProjection);
+                yearsSlider.addEventListener('input', updateInvestmentProjection);
+                updateInvestmentProjection();
+            }
+        }
+
+        function updateInvestmentProjection() {
+            const monthlyContribution = parseInt(document.getElementById('monthly-contribution').value);
+            const years = parseInt(document.getElementById('investment-years').value);
+            
+            document.getElementById('contribution-value').textContent = `$${monthlyContribution}`;
+            document.getElementById('years-value').textContent = `${years} years`;
+            
+            // Calculate compound interest
+            const monthlyRate = 0.07 / 12; // 7% annual return
+            const totalMonths = years * 12;
+            const totalInvested = monthlyContribution * totalMonths;
+            
+            let projectedValue;
+            if (monthlyRate === 0) {
+                projectedValue = totalInvested;
+            } else {
+                projectedValue = monthlyContribution * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
+            }
+            
+            const compoundGrowth = projectedValue - totalInvested;
+            
+            document.getElementById('projected-value').textContent = `$${Math.round(projectedValue).toLocaleString()}`;
+            document.getElementById('total-invested').textContent = `$${totalInvested.toLocaleString()}`;
+            document.getElementById('compound-growth').textContent = `$${Math.round(compoundGrowth).toLocaleString()}`;
+        }
+
+        function populateTips() {
+            const container = document.getElementById('tips-container');
+            if (container) {
+                container.innerHTML = '';
+                
+                // Add goal-based tips first
+                const goalBasedTips = generateGoalBasedTips();
+                goalBasedTips.forEach(tip => {
+                    const tipDiv = document.createElement('div');
+                    tipDiv.className = 'tip-card';
+                    tipDiv.innerHTML = `
+                        <div class="flex items-start gap-3 mb-3">
+                            <span class="emoji">${tip.icon}</span>
+                            <span class="px-2 py-1 rounded-full text-xs font-medium" style="background: #fef3c7; color: #92400e;">
+                                goal-based
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">${tip.title}</h3>
+                        <p class="text-gray-700">${tip.content}</p>
+                    `;
+                    container.appendChild(tipDiv);
+                });
+                
+                // Add general financial tips
+                financialTips.forEach(tip => {
+                    const tipDiv = document.createElement('div');
+                    tipDiv.className = 'tip-card';
+                    tipDiv.innerHTML = `
+                        <div class="flex items-start gap-3 mb-3">
+                            <span class="emoji">${tip.icon}</span>
+                            <span class="px-2 py-1 rounded-full text-xs font-medium" style="background: #dbeafe; color: #1e40af;">
+                                ${tip.title.includes('Compound') ? 'investing' : 
+                                  tip.title.includes('Lifestyle') ? 'budgeting' :
+                                  tip.title.includes('50/30/20') ? 'budgeting' : 'saving'}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">${tip.title}</h3>
+                        <p class="text-gray-700">${tip.content}</p>
+                    `;
+                    container.appendChild(tipDiv);
+                });
+            }
+        }
+
+        function generateGoalBasedTips() {
+            const tips = [];
+            
+            if (financialGoals.length === 0) {
+                return [{
+                    title: "Set Your Financial Goals",
+                    content: "Start by setting clear, specific financial goals. This will help you stay motivated and track your progress. Use the Goals tab to add your objectives!",
+                    icon: "🎯"
+                }];
+            }
+
+            const highPriorityGoals = financialGoals.filter(goal => goal.priority === 'high');
+            const overdueGoals = financialGoals.filter(goal => {
+                const daysLeft = Math.ceil((goal.targetDate - new Date()) / (1000 * 60 * 60 * 24));
+                return daysLeft < 0;
+            });
+            const emergencyGoals = financialGoals.filter(goal => goal.category === 'emergency');
+
+            if (highPriorityGoals.length > 0) {
+                tips.push({
+                    title: "Focus on High-Priority Goals",
+                    content: `You have ${highPriorityGoals.length} high-priority goal(s). Allocate more of your budget to these goals first. Consider reducing spending in non-essential categories.`,
+                    icon: "⚡"
+                });
+            }
+
+            if (overdueGoals.length > 0) {
+                tips.push({
+                    title: "Review Overdue Goals",
+                    content: `You have ${overdueGoals.length} goal(s) that are overdue. Consider adjusting your target dates or increasing your monthly savings to catch up.`,
+                    icon: "⏰"
+                });
+            }
+
+            if (emergencyGoals.length > 0) {
+                tips.push({
+                    title: "Emergency Fund Priority",
+                    content: "Your emergency fund is crucial for financial security. Aim to save 3-6 months of expenses before focusing on other goals. This protects you from unexpected financial shocks.",
+                    icon: "🛡️"
+                });
+            }
+
+            const totalGoalsNeeded = financialGoals.reduce((sum, goal) => sum + (goal.targetAmount - goal.currentAmount), 0);
+            const monthlyIncome = userData.salary / 12;
+            const savingsRate = (totalGoalsNeeded / (monthlyIncome * 12)) * 100;
+
+            if (savingsRate > 50) {
+                tips.push({
+                    title: "Optimize Your Savings Strategy",
+                    content: "Your goals require significant savings. Consider increasing your income, reducing expenses, or extending some goal timelines to make them more achievable.",
+                    icon: "📊"
+                });
+            }
+
+            const investmentGoals = financialGoals.filter(goal => goal.category === 'investment');
+            if (investmentGoals.length > 0) {
+                tips.push({
+                    title: "Start Investing Early",
+                    content: "You have investment goals! Start with low-cost index funds and consider setting up automatic monthly contributions. Time in the market beats timing the market.",
+                    icon: "📈"
+                });
+            }
+
+            return tips;
+        }
+
+        function resetApp() {
+            if (confirm('Are you sure you want to reset the app? This will clear all your data.')) {
+                currentStep = 1;
+                userData = {};
+                budgetCategories = [];
+                customGoals = [];
+                financialGoals = [];
+                
+                // Reset form
+                document.getElementById('userName').value = '';
+                document.getElementById('userSalary').value = '';
+                document.getElementById('userLoans').value = '';
+                document.getElementById('newGoal').value = '';
+                
+                // Clear goals list
+                document.getElementById('goals-list').innerHTML = '';
+                
+                // Show onboarding
+                document.getElementById('onboarding').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('hidden');
+                
+                updateOnboardingUI();
+            }
+        }
+
+        // Initialize the app when the page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

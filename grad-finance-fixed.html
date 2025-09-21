@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradFinance - Smart Money Management for New Graduates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0284c7;
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #0ea5e9;
+            transition: width 0.3s ease;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .gap-3 {
+            gap: 12px;
+        }
+        
+        .gap-4 {
+            gap: 16px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-lg {
+            font-size: 18px;
+        }
+        
+        .text-xl {
+            font-size: 20px;
+        }
+        
+        .text-2xl {
+            font-size: 24px;
+        }
+        
+        .text-3xl {
+            font-size: 30px;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .text-gray-600 {
+            color: #6b7280;
+        }
+        
+        .text-gray-700 {
+            color: #374151;
+        }
+        
+        .text-gray-900 {
+            color: #111827;
+        }
+        
+        .text-blue-600 {
+            color: #2563eb;
+        }
+        
+        .text-green-600 {
+            color: #16a34a;
+        }
+        
+        .text-red-600 {
+            color: #dc2626;
+        }
+        
+        .text-yellow-600 {
+            color: #ca8a04;
+        }
+        
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+        
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+        
+        .mb-6 {
+            margin-bottom: 24px;
+        }
+        
+        .mt-4 {
+            margin-top: 16px;
+        }
+        
+        .mt-8 {
+            margin-top: 32px;
+        }
+        
+        .p-4 {
+            padding: 16px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .category-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .category-progress {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .category-progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+        
+        .nav-tab {
+            padding: 16px 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+        
+        .nav-tab:hover {
+            color: #0ea5e9;
+        }
+        
+        .emoji {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+        
+        .health-score {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+        }
+        
+        .health-score svg {
+            transform: rotate(-90deg);
+        }
+        
+        .health-score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .tip-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+        
+        .tip-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .investment-calculator {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e5e7eb;
+            outline: none;
+            margin: 8px 0;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .editable-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .editable-field input {
+            flex: 1;
+        }
+        
+        .goal-input {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .goal-input input {
+            flex: 1;
+        }
+        
+        .goal-list {
+            margin: 15px 0;
+        }
+        
+        .goal-item {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .remove-goal {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Onboarding Screen -->
+        <div id="onboarding" class="gradient-bg">
+            <div class="container">
+                <div class="card" style="max-width: 500px; margin: 0 auto;">
+                    <div id="onboarding-content">
+                        <!-- Step 1: Welcome -->
+                        <div id="step1" class="onboarding-step">
+                            <div class="text-center mb-6">
+                                <div class="emoji" style="font-size: 48px;">🎓</div>
+                                <h1 class="text-2xl font-bold mb-2">Welcome to GradFinance!</h1>
+                                <p class="text-gray-600">Let's set up your personalized financial plan</p>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block mb-2 font-semibold">What's your name?</label>
+                                <input type="text" id="userName" class="input-field" placeholder="Enter your name">
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Income -->
+                        <div id="step2" class="onboarding-step hidden">
+                            <div class="text-center mb-6">
+                                <div class="emoji" style="font-size: 48px;">💰</div>
+                                <h1 class="text-2xl font-bold mb-2">Your Income</h1>
+                                <p class="text-gray-600">Help us understand your financial situation</p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block mb-2 font-semibold">Annual Salary (after taxes)</label>
+                                <input type="number" id="userSalary" class="input-field" placeholder="50000">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block mb-2 font-semibold">Student Loan Debt</label>
+                                <input type="number" id="userLoans" class="input-field" placeholder="25000">
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Goals -->
+                        <div id="step3" class="onboarding-step hidden">
+                            <div class="text-center mb-6">
+                                <div class="emoji" style="font-size: 48px;">🎯</div>
+                                <h1 class="text-2xl font-bold mb-2">Your Goals</h1>
+                                <p class="text-gray-600">What do you want to achieve financially?</p>
+                            </div>
+                            <div class="goal-input">
+                                <input type="text" id="newGoal" class="input-field" placeholder="Enter a financial goal">
+                                <button class="btn btn-primary" onclick="addGoal()">Add Goal</button>
+                            </div>
+                            <div id="goals-list" class="goal-list">
+                                <!-- Goals will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                <span>Step <span id="current-step">1</span> of 3</span>
+                                <span id="progress-percent">33%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill" style="width: 33%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between">
+                            <button id="back-btn" class="btn btn-secondary" onclick="previousStep()" disabled>Back</button>
+                            <button id="next-btn" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="main-app" class="hidden">
+            <!-- Header -->
+            <header style="background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 16px 0;">
+                <div class="container">
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-xl font-bold">GradFinance</h1>
+                        <span id="user-info" class="text-gray-600"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav style="background: white; border-bottom: 1px solid #e5e7eb;">
+                <div class="container">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" onclick="showTab('dashboard')">
+                            <span class="emoji">🏠</span> Dashboard
+                        </button>
+                        <button class="nav-tab" onclick="showTab('budget')">
+                            <span class="emoji">💰</span> Budget
+                        </button>
+                        <button class="nav-tab" onclick="showTab('investments')">
+                            <span class="emoji">📈</span> Investments
+                        </button>
+                        <button class="nav-tab" onclick="showTab('tips')">
+                            <span class="emoji">💡</span> Tips
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="container" style="padding-top: 24px;">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="tab-content">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-2">Welcome back, <span id="welcome-name"></span>! 👋</h1>
+                        <p class="text-gray-600">Here's your monthly money plan</p>
+                    </div>
+
+                    <!-- Financial Health Score -->
+                    <div class="card text-center">
+                        <h2 class="text-xl font-bold mb-4">Financial Health Score</h2>
+                        <div class="health-score">
+                            <svg width="120" height="120">
+                                <circle cx="60" cy="60" r="50" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle id="score-circle" cx="60" cy="60" r="50" stroke="#0ea5e9" stroke-width="8" 
+                                        fill="none" stroke-dasharray="314" stroke-dashoffset="314" 
+                                        style="transition: stroke-dashoffset 0.5s ease;"/>
+                            </svg>
+                            <div id="score-text" class="health-score-text">0</div>
+                        </div>
+                        <p id="score-message" class="text-gray-600 mb-4"></p>
+                        <div class="text-left" style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                            <h3 class="font-semibold mb-2">How is this score calculated?</h3>
+                            <p class="text-sm text-gray-700 mb-2">Your Financial Health Score (0-100) is based on:</p>
+                            <ul class="text-sm text-gray-700" style="list-style: disc; margin-left: 20px;">
+                                <li><strong>Savings Rate (0-30 points):</strong> How much you save vs. spend</li>
+                                <li><strong>Debt-to-Income Ratio (0-25 points):</strong> Your debt compared to income</li>
+                                <li><strong>Emergency Fund (0-25 points):</strong> Your emergency savings progress</li>
+                                <li><strong>Budget Adherence (0-20 points):</strong> How well you stick to your budget</li>
+                            </ul>
+                            <p class="text-sm text-gray-700 mt-2">Higher scores mean better financial health! 🎯</p>
+                        </div>
+                    </div>
+
+                    <!-- Editable Financial Info -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold mb-4">Financial Information</h3>
+                        <div class="editable-field">
+                            <label class="font-medium">Annual Salary:</label>
+                            <input type="number" id="editSalary" class="input-field" style="max-width: 200px;">
+                            <button class="btn btn-primary" onclick="updateSalary()">Update</button>
+                        </div>
+                        <div class="editable-field">
+                            <label class="font-medium">Student Loan Debt:</label>
+                            <input type="number" id="editLoans" class="input-field" style="max-width: 200px;">
+                            <button class="btn btn-primary" onclick="updateLoans()">Update</button>
+                        </div>
+                    </div>
+
+                    <!-- Budget Overview -->
+                    <div class="grid grid-4">
+                        <div class="card text-center">
+                            <div id="monthly-income" class="text-2xl font-bold text-blue-600">$0</div>
+                            <div class="text-sm text-gray-600">Monthly Income</div>
+                        </div>
+                        <div class="card text-center">
+                            <div id="total-budgeted" class="text-2xl font-bold text-gray-900">$0</div>
+                            <div class="text-sm text-gray-600">Total Budgeted</div>
+                        </div>
+                        <div class="card text-center">
+                            <div id="total-spent" class="text-2xl font-bold text-yellow-600">$0</div>
+                            <div class="text-sm text-gray-600">Total Spent</div>
+                        </div>
+                        <div class="card text-center">
+                            <div id="remaining" class="text-2xl font-bold text-green-600">$0</div>
+                            <div class="text-sm text-gray-600">Remaining</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                        <div class="grid grid-4">
+                            <button class="btn btn-secondary" onclick="showTab('budget')">
+                                <div class="emoji">💰</div>
+                                <div>Budget</div>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showTab('investments')">
+                                <div class="emoji">📈</div>
+                                <div>Invest</div>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showTab('tips')">
+                                <div class="emoji">💡</div>
+                                <div>Learn</div>
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetApp()">
+                                <div class="emoji">🔄</div>
+                                <div>Reset</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Tab -->
+                <div id="budget-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">Budget Planner</h1>
+                        <div id="budget-overview" class="grid grid-4 mb-6">
+                            <!-- Budget overview will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="text-lg font-semibold mb-4">Budget Categories</h2>
+                        <div id="budget-categories">
+                            <!-- Budget categories will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investments Tab -->
+                <div id="investments-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">Investment Primer</h1>
+                        <p class="text-gray-600 mb-6">Start your investment journey with these beginner-friendly options.</p>
+                    </div>
+
+                    <!-- Emergency Fund -->
+                    <div class="card">
+                        <h2 class="text-xl font-semibold mb-4">
+                            <span class="emoji">🛡️</span> Emergency Fund
+                        </h2>
+                        <div class="grid grid-2 mb-4">
+                            <div class="text-center">
+                                <div id="emergency-saved" class="text-2xl font-bold text-blue-600">$0</div>
+                                <div class="text-sm text-gray-600">Currently Saved</div>
+                            </div>
+                            <div class="text-center">
+                                <div id="emergency-goal" class="text-2xl font-bold text-gray-900">$0</div>
+                                <div class="text-sm text-gray-600">Goal (3-6 months expenses)</div>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="emergency-progress" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Investment Calculator -->
+                    <div class="card">
+                        <h2 class="text-xl font-semibold mb-4">
+                            <span class="emoji">📈</span> Investment Projection
+                        </h2>
+                        <div class="grid grid-2">
+                            <div>
+                                <label class="block mb-2 font-semibold">Monthly Contribution</label>
+                                <input type="range" id="monthly-contribution" class="slider" min="50" max="1000" value="200">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>$50</span>
+                                    <span id="contribution-value" class="font-semibold">$200</span>
+                                    <span>$1,000</span>
+                                </div>
+                                
+                                <label class="block mb-2 font-semibold mt-4">Investment Timeline</label>
+                                <input type="range" id="investment-years" class="slider" min="5" max="30" value="10">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>5 years</span>
+                                    <span id="years-value" class="font-semibold">10 years</span>
+                                    <span>30 years</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="investment-calculator">
+                                    <div id="projected-value" class="text-2xl font-bold text-green-600">$0</div>
+                                    <div class="text-sm text-green-800">Projected Value (7% annual return)</div>
+                                </div>
+                                <div class="investment-calculator">
+                                    <div id="total-invested" class="text-lg font-semibold text-gray-900">$0</div>
+                                    <div class="text-sm text-gray-600">Total Invested</div>
+                                </div>
+                                <div class="investment-calculator">
+                                    <div id="compound-growth" class="text-lg font-semibold text-blue-600">$0</div>
+                                    <div class="text-sm text-blue-800">Compound Growth</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Tab -->
+                <div id="tips-tab" class="tab-content hidden">
+                    <div class="card">
+                        <h1 class="text-2xl font-bold mb-4">
+                            <span class="emoji">💡</span> Financial Education Center
+                        </h1>
+                        <p class="text-gray-600">Learn essential money management skills for new graduates</p>
+                    </div>
+
+                    <div id="tips-container" class="grid grid-2">
+                        <!-- Tips will be populated by JavaScript -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentStep = 1;
+        let userData = {};
+        let budgetCategories = [];
+        let currentTab = 'dashboard';
+        let customGoals = [];
+
+        // Financial tips
+        const financialTips = [
+            {
+                title: "What's Compound Interest?",
+                content: "Compound interest is when you earn interest on both your original investment AND the interest you've already earned. It's like a snowball effect - the longer you invest, the bigger it gets!",
+                icon: "📈"
+            },
+            {
+                title: "How to Avoid Lifestyle Creep",
+                content: "As your income grows, it's tempting to spend more. Instead, maintain your current lifestyle and invest the extra income. Your future self will thank you!",
+                icon: "💰"
+            },
+            {
+                title: "The 50/30/20 Rule",
+                content: "Allocate 50% of income to needs, 30% to wants, and 20% to savings and debt repayment. It's a simple framework to balance your finances.",
+                icon: "📊"
+            },
+            {
+                title: "Emergency Fund First",
+                content: "Before investing, build an emergency fund of 3-6 months of expenses. This protects you from unexpected financial shocks.",
+                icon: "🛡️"
+            }
+        ];
+
+        // Initialize the app
+        function init() {
+            setupInvestmentCalculator();
+            populateTips();
+        }
+
+        // Add custom goal
+        function addGoal() {
+            const input = document.getElementById('newGoal');
+            const goal = input.value.trim();
+            
+            if (goal && !customGoals.includes(goal)) {
+                customGoals.push(goal);
+                input.value = '';
+                updateGoalsList();
+            }
+        }
+
+        // Update goals list display
+        function updateGoalsList() {
+            const container = document.getElementById('goals-list');
+            container.innerHTML = '';
+            
+            customGoals.forEach((goal, index) => {
+                const goalDiv = document.createElement('div');
+                goalDiv.className = 'goal-item';
+                goalDiv.innerHTML = `
+                    <span>${goal}</span>
+                    <button class="remove-goal" onclick="removeGoal(${index})">Remove</button>
+                `;
+                container.appendChild(goalDiv);
+            });
+        }
+
+        // Remove goal
+        function removeGoal(index) {
+            customGoals.splice(index, 1);
+            updateGoalsList();
+        }
+
+        // Onboarding navigation
+        function nextStep() {
+            if (validateStep()) {
+                if (currentStep < 3) {
+                    currentStep++;
+                    updateOnboardingUI();
+                } else {
+                    completeOnboarding();
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateOnboardingUI();
+            }
+        }
+
+        function validateStep() {
+            switch (currentStep) {
+                case 1:
+                    return document.getElementById('userName').value.trim() !== '';
+                case 2:
+                    return document.getElementById('userSalary').value > 0;
+                case 3:
+                    return customGoals.length > 0;
+                default:
+                    return false;
+            }
+        }
+
+        function updateOnboardingUI() {
+            // Hide all steps
+            document.querySelectorAll('.onboarding-step').forEach(step => {
+                step.classList.add('hidden');
+            });
+            
+            // Show current step
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            
+            // Update progress
+            const progress = (currentStep / 3) * 100;
+            document.getElementById('current-step').textContent = currentStep;
+            document.getElementById('progress-percent').textContent = Math.round(progress) + '%';
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            // Update buttons
+            document.getElementById('back-btn').disabled = currentStep === 1;
+            document.getElementById('next-btn').textContent = currentStep === 3 ? 'Complete Setup' : 'Next';
+        }
+
+        function completeOnboarding() {
+            // Collect user data
+            userData = {
+                name: document.getElementById('userName').value,
+                salary: parseInt(document.getElementById('userSalary').value),
+                studentLoans: parseInt(document.getElementById('userLoans').value) || 0,
+                goals: customGoals
+            };
+
+            // Generate budget categories
+            generateBudgetCategories();
+            
+            // Show main app
+            document.getElementById('onboarding').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            
+            // Update dashboard
+            updateDashboard();
+        }
+
+        function generateBudgetCategories() {
+            const baseCategories = [
+                { id: 'housing', name: 'Housing', percentage: 0.30, color: '#3B82F6', icon: '🏠' },
+                { id: 'food', name: 'Food', percentage: 0.15, color: '#10B981', icon: '🍽️' },
+                { id: 'transportation', name: 'Transportation', percentage: 0.10, color: '#F59E0B', icon: '🚗' },
+                { id: 'entertainment', name: 'Entertainment', percentage: 0.10, color: '#8B5CF6', icon: '🎬' },
+                { id: 'utilities', name: 'Utilities', percentage: 0.05, color: '#EF4444', icon: '⚡' },
+                { id: 'healthcare', name: 'Healthcare', percentage: 0.05, color: '#06B6D4', icon: '🏥' },
+                { id: 'shopping', name: 'Shopping', percentage: 0.10, color: '#F97316', icon: '🛍️' },
+                { id: 'savings', name: 'Savings', percentage: 0.15, color: '#22C55E', icon: '💰' }
+            ];
+            
+            budgetCategories = baseCategories.map(cat => ({
+                ...cat,
+                budgeted: Math.round(userData.salary * cat.percentage),
+                spent: Math.round(userData.salary * cat.percentage * 0.7)
+            }));
+        }
+
+        function updateDashboard() {
+            // Update user info
+            document.getElementById('welcome-name').textContent = userData.name;
+            document.getElementById('user-info').textContent = `${userData.name} • $${userData.salary.toLocaleString()}/year`;
+            
+            // Update editable fields
+            document.getElementById('editSalary').value = userData.salary;
+            document.getElementById('editLoans').value = userData.studentLoans;
+            
+            // Calculate totals
+            const totalBudgeted = budgetCategories.reduce((sum, cat) => sum + cat.budgeted, 0);
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const remaining = totalBudgeted - totalSpent;
+            
+            // Update overview
+            document.getElementById('monthly-income').textContent = `$${(userData.salary / 12).toLocaleString()}`;
+            document.getElementById('total-budgeted').textContent = `$${totalBudgeted.toLocaleString()}`;
+            document.getElementById('total-spent').textContent = `$${totalSpent.toLocaleString()}`;
+            document.getElementById('remaining').textContent = `$${remaining.toLocaleString()}`;
+            
+            // Calculate and display health score
+            const healthScore = calculateHealthScore();
+            updateHealthScore(healthScore);
+            
+            // Update emergency fund
+            updateEmergencyFund();
+        }
+
+        function updateSalary() {
+            const newSalary = parseInt(document.getElementById('editSalary').value);
+            if (newSalary > 0) {
+                userData.salary = newSalary;
+                generateBudgetCategories();
+                updateDashboard();
+                alert('Salary updated successfully!');
+            }
+        }
+
+        function updateLoans() {
+            const newLoans = parseInt(document.getElementById('editLoans').value) || 0;
+            userData.studentLoans = newLoans;
+            updateDashboard();
+            alert('Student loan debt updated successfully!');
+        }
+
+        function calculateHealthScore() {
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const savings = userData.salary - totalSpent;
+            const savingsRate = (savings / userData.salary) * 100;
+            const debtToIncome = (userData.studentLoans / userData.salary) * 100;
+            
+            let score = 0;
+            score += Math.min(savingsRate * 0.3, 30); // Savings rate (0-30 points)
+            score += Math.max(25 - (debtToIncome * 0.25), 0); // Debt to income (0-25 points)
+            score += 25; // Emergency fund (assume 25 points for now)
+            score += 20; // Budget adherence (assume 20 points for now)
+            
+            return Math.round(Math.min(score, 100));
+        }
+
+        function updateHealthScore(score) {
+            const circle = document.getElementById('score-circle');
+            const text = document.getElementById('score-text');
+            const message = document.getElementById('score-message');
+            
+            const circumference = 2 * Math.PI * 50; // radius = 50
+            const offset = circumference - (score / 100) * circumference;
+            
+            circle.style.strokeDashoffset = offset;
+            text.textContent = score;
+            
+            if (score >= 80) {
+                circle.style.stroke = '#16a34a';
+                text.style.color = '#16a34a';
+                message.textContent = "Excellent! You're on track for financial success.";
+            } else if (score >= 60) {
+                circle.style.stroke = '#ca8a04';
+                text.style.color = '#ca8a04';
+                message.textContent = "Good progress! A few adjustments can boost your score.";
+            } else {
+                circle.style.stroke = '#dc2626';
+                text.style.color = '#dc2626';
+                message.textContent = "Let's work on building better financial habits together.";
+            }
+        }
+
+        function updateEmergencyFund() {
+            const emergencyGoal = userData.salary * 0.1; // 10% of salary
+            const emergencySaved = emergencyGoal * 0.3; // 30% of goal saved
+            const progress = (emergencySaved / emergencyGoal) * 100;
+            
+            document.getElementById('emergency-saved').textContent = `$${emergencySaved.toLocaleString()}`;
+            document.getElementById('emergency-goal').textContent = `$${emergencyGoal.toLocaleString()}`;
+            document.getElementById('emergency-progress').style.width = Math.min(progress, 100) + '%';
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+            
+            // Add active class to selected nav tab
+            event.target.classList.add('active');
+            
+            currentTab = tabName;
+            
+            // Update tab content if needed
+            if (tabName === 'budget') {
+                updateBudgetTab();
+            }
+        }
+
+        function updateBudgetTab() {
+            const totalBudgeted = budgetCategories.reduce((sum, cat) => sum + cat.budgeted, 0);
+            const totalSpent = budgetCategories.reduce((sum, cat) => sum + cat.spent, 0);
+            const remaining = totalBudgeted - totalSpent;
+            
+            // Update budget overview
+            const overview = document.getElementById('budget-overview');
+            overview.innerHTML = `
+                <div class="card text-center">
+                    <div class="text-2xl font-bold text-blue-600">$${(userData.salary / 12).toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Monthly Income</div>
+                </div>
+                <div class="card text-center">
+                    <div class="text-2xl font-bold text-gray-900">$${totalBudgeted.toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Total Budgeted</div>
+                </div>
+                <div class="card text-center">
+                    <div class="text-2xl font-bold text-yellow-600">$${totalSpent.toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Total Spent</div>
+                </div>
+                <div class="card text-center">
+                    <div class="text-2xl font-bold ${remaining >= 0 ? 'text-green-600' : 'text-red-600'}">$${remaining.toLocaleString()}</div>
+                    <div class="text-sm text-gray-600">Remaining</div>
+                </div>
+            `;
+            
+            // Update budget categories
+            const container = document.getElementById('budget-categories');
+            container.innerHTML = '';
+            
+            budgetCategories.forEach(category => {
+                const progress = (category.spent / category.budgeted) * 100;
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category-item';
+                categoryDiv.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="emoji">${category.icon}</span>
+                            <div>
+                                <h3 class="font-semibold">${category.name}</h3>
+                                <div class="text-sm text-gray-600">
+                                    Budget: $${category.budgeted.toLocaleString()} • 
+                                    Spent: $${category.spent.toLocaleString()} • 
+                                    <span class="${category.spent > category.budgeted ? 'text-red-600' : 'text-green-600'}">
+                                        Remaining: $${(category.budgeted - category.spent).toLocaleString()}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="category-progress">
+                        <div class="category-progress-fill" style="width: ${Math.min(progress, 100)}%; background-color: ${category.color}"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-600 mt-1">
+                        <span>0%</span>
+                        <span class="font-medium">${progress.toFixed(1)}% used</span>
+                        <span>100%</span>
+                    </div>
+                `;
+                container.appendChild(categoryDiv);
+            });
+        }
+
+        function setupInvestmentCalculator() {
+            const contributionSlider = document.getElementById('monthly-contribution');
+            const yearsSlider = document.getElementById('investment-years');
+            
+            if (contributionSlider && yearsSlider) {
+                contributionSlider.addEventListener('input', updateInvestmentProjection);
+                yearsSlider.addEventListener('input', updateInvestmentProjection);
+                updateInvestmentProjection();
+            }
+        }
+
+        function updateInvestmentProjection() {
+            const monthlyContribution = parseInt(document.getElementById('monthly-contribution').value);
+            const years = parseInt(document.getElementById('investment-years').value);
+            
+            document.getElementById('contribution-value').textContent = `$${monthlyContribution}`;
+            document.getElementById('years-value').textContent = `${years} years`;
+            
+            // Calculate compound interest
+            const monthlyRate = 0.07 / 12; // 7% annual return
+            const totalMonths = years * 12;
+            const totalInvested = monthlyContribution * totalMonths;
+            
+            let projectedValue;
+            if (monthlyRate === 0) {
+                projectedValue = totalInvested;
+            } else {
+                projectedValue = monthlyContribution * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
+            }
+            
+            const compoundGrowth = projectedValue - totalInvested;
+            
+            document.getElementById('projected-value').textContent = `$${Math.round(projectedValue).toLocaleString()}`;
+            document.getElementById('total-invested').textContent = `$${totalInvested.toLocaleString()}`;
+            document.getElementById('compound-growth').textContent = `$${Math.round(compoundGrowth).toLocaleString()}`;
+        }
+
+        function populateTips() {
+            const container = document.getElementById('tips-container');
+            if (container) {
+                container.innerHTML = '';
+                
+                financialTips.forEach(tip => {
+                    const tipDiv = document.createElement('div');
+                    tipDiv.className = 'tip-card';
+                    tipDiv.innerHTML = `
+                        <div class="flex items-start gap-3 mb-3">
+                            <span class="emoji">${tip.icon}</span>
+                            <span class="px-2 py-1 rounded-full text-xs font-medium" style="background: #dbeafe; color: #1e40af;">
+                                ${tip.title.includes('Compound') ? 'investing' : 
+                                  tip.title.includes('Lifestyle') ? 'budgeting' :
+                                  tip.title.includes('50/30/20') ? 'budgeting' : 'saving'}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">${tip.title}</h3>
+                        <p class="text-gray-700">${tip.content}</p>
+                    `;
+                    container.appendChild(tipDiv);
+                });
+            }
+        }
+
+        function resetApp() {
+            if (confirm('Are you sure you want to reset the app? This will clear all your data.')) {
+                currentStep = 1;
+                userData = {};
+                budgetCategories = [];
+                customGoals = [];
+                
+                // Reset form
+                document.getElementById('userName').value = '';
+                document.getElementById('userSalary').value = '';
+                document.getElementById('userLoans').value = '';
+                document.getElementById('newGoal').value = '';
+                
+                // Clear goals list
+                document.getElementById('goals-list').innerHTML = '';
+                
+                // Show onboarding
+                document.getElementById('onboarding').classList.remove('hidden');
+                document.getElementById('main-app').classList.add('hidden');
+                
+                updateOnboardingUI();
+            }
+        }
+
+        // Initialize the app when the page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

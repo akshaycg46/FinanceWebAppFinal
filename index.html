@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradFinance - Smart Money Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #0ea5e9;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0284c7;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #0ea5e9;
+        }
+        .feature h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .feature p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="emoji">🎓💰</div>
+            <h1>GradFinance</h1>
+            <p>Smart Money Management for New Graduates</p>
+        </div>
+
+        <div class="success">
+            <strong>🎉 Success!</strong> Your GradFinance app is working perfectly! This is a local version that runs entirely in your browser.
+        </div>
+
+        <div class="feature">
+            <h3>🏠 Dashboard</h3>
+            <p>Get a personalized overview of your financial health with a gamified score system and quick insights into your budget.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💰 Budget Planner</h3>
+            <p>Interactive budget categories with progress tracking, visual charts, and real-time budget vs. spent comparisons.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📈 Investment Primer</h3>
+            <p>Emergency fund tracker, investment projection calculator, and beginner-friendly investment options with compound interest calculations.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💡 Educational Tips</h3>
+            <p>Financial literacy content designed specifically for new graduates, covering budgeting, investing, and debt management.</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn" onclick="startApp()">🚀 Start Your Financial Journey</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px; color: #666;">
+            <p><strong>Features:</strong> Onboarding • Budget Planning • Investment Calculator • Financial Health Score • Educational Tips</p>
+            <p><strong>Tech:</strong> 100% Local • No Installation • Works Offline • Modern UI</p>
+        </div>
+    </div>
+
+    <script>
+        function startApp() {
+            // Open the full app
+            window.open('grad-finance-local.html', '_blank');
+        }
+
+        // Show a welcome message
+        alert('Welcome to GradFinance! 🎉\n\nYour financial management app is ready to use. Click "Start Your Financial Journey" to begin!');
+    </script>
+</body>
+</html>
