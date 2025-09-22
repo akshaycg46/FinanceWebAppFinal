@@ -98,8 +98,6 @@ The app is designed to be easily customizable:
 ```
 grad-finance-app/
 ├── grad-finance-enhanced.html    # Main application file
-├── grad-finance.html            # Original version
-├── grad-finance-fixed.html      # Fixed version
 ├── grad-finance-local.html      # Local development version
 ├── budget-update.js             # Budget enhancement functions
 ├── package.json                 # Node.js dependencies
@@ -136,3 +134,4 @@ Users have successfully used this app to:
 ---
 
 **Made with ❤️ for new graduates starting their financial journey!**
+
