@@ -162,6 +162,78 @@
             box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
         }
         
+        /* Slider Styling */
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider:hover {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+        }
+        
+        .input-number {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            width: 80px;
+        }
+        
+        .input-number:focus {
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+            outline: none;
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        
+        .slider-container .slider {
+            flex: 1;
+            margin: 0;
+        }
+        
         /* Logo Animation */
         .logo-icon {
             animation: pulse 2s infinite;
@@ -1154,7 +1226,7 @@
                     </div>
 
                     <div id="tips-container" class="grid grid-2">
-                        <!-- Tips will be populated by JavaScript -->
+                        
                     </div>
                 </div>
             </main>
@@ -1167,7 +1239,7 @@
         let budgetCategories = [];
         let currentTab = 'dashboard';
         let customGoals = [];
-        let financialGoals = []; // Enhanced goals with more details
+        let financialGoals = []; 
 
         const financialTips = [
             {
@@ -1307,16 +1379,34 @@
 
         function updateGoalProgress(goalId) {
             const goal = financialGoals.find(g => g.id === goalId);
-            const dashboardInput = document.getElementById(`dashboard-goal-input-${goalId}`);
-            const goalsTabInput = document.getElementById(`goal-input-${goalId}`);
-            const inputElement = dashboardInput || goalsTabInput;
+            if (!goal) {
+                alert('Goal not found!');
+                return;
+            }
             
-            if (goal && inputElement) {
+            // Try to find the input element by multiple methods
+            let inputElement = document.getElementById(`goal-input-${goalId}`);
+            if (!inputElement) {
+                inputElement = document.getElementById(`dashboard-goal-input-${goalId}`);
+            }
+            if (!inputElement) {
+                // Fallback: find input within the goal card
+                const goalCard = document.querySelector(`[data-goal-id="${goalId}"]`);
+                if (goalCard) {
+                    inputElement = goalCard.querySelector('input[type="number"]');
+                }
+            }
+            
+            if (inputElement) {
                 const newAmount = parseInt(inputElement.value) || 0;
                 goal.currentAmount = Math.min(newAmount, goal.targetAmount);
                 
+                // Update the input value to match the capped amount
+                inputElement.value = goal.currentAmount;
+                
                 localStorage.setItem('financialGoals', JSON.stringify(financialGoals));
                 
+                // Update all displays
                 updateGoalsDisplay();
                 forceUpdateGoalsList();
                 updateDashboard();
@@ -1324,6 +1414,9 @@
                 const goalName = goal.name;
                 const progress = ((goal.currentAmount / goal.targetAmount) * 100).toFixed(1);
                 alert(`Updated ${goalName}! Progress: ${progress}% ($${goal.currentAmount.toLocaleString()} / $${goal.targetAmount.toLocaleString()})`);
+            } else {
+                alert('Input field not found! Please refresh the page and try again.');
+                console.log('Could not find input element for goal:', goalId);
             }
         }
 
@@ -1333,10 +1426,21 @@
                 const newAmount = Math.min(goal.currentAmount + amount, goal.targetAmount);
                 goal.currentAmount = newAmount;
                 
+                // Update all input fields for this goal
                 const dashboardInput = document.getElementById(`dashboard-goal-input-${goalId}`);
                 const goalsTabInput = document.getElementById(`goal-input-${goalId}`);
+                
                 if (dashboardInput) dashboardInput.value = goal.currentAmount;
                 if (goalsTabInput) goalsTabInput.value = goal.currentAmount;
+                
+                // Also find any input within the goal card as fallback
+                const goalCard = document.querySelector(`[data-goal-id="${goalId}"]`);
+                if (goalCard) {
+                    const inputElement = goalCard.querySelector('input[type="number"]');
+                    if (inputElement) {
+                        inputElement.value = goal.currentAmount;
+                    }
+                }
                 
                 localStorage.setItem('financialGoals', JSON.stringify(financialGoals));
                 
@@ -1390,7 +1494,7 @@
                 const monthlyNeeded = daysLeft > 0 ? (goal.targetAmount - goal.currentAmount) / (daysLeft / 30) : 0;
 
                 html += `
-                    <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: #f8f9fa; border-left: 4px solid ${goal.priority === 'high' ? '#dc2626' : goal.priority === 'medium' ? '#ca8a04' : '#16a34a'};">
+                    <div data-goal-id="${goal.id}" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: #f8f9fa; border-left: 4px solid ${goal.priority === 'high' ? '#dc2626' : goal.priority === 'medium' ? '#ca8a04' : '#16a34a'};">
                         <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
                             <h4 style="font-weight: 600; margin: 0; font-size: 16px;">${goal.name}</h4>
                             <span style="font-size: 12px; padding: 4px 8px; border-radius: 12px; background: ${goal.priority === 'high' ? '#fee2e2' : goal.priority === 'medium' ? '#fef3c7' : '#dcfce7'}; color: ${goal.priority === 'high' ? '#dc2626' : goal.priority === 'medium' ? '#ca8a04' : '#16a34a'};">
@@ -1441,7 +1545,7 @@
             }
             
             if (!container) {
-                return; // Silently fail if container not found
+                return; 
             }
 
             if (!financialGoals || financialGoals.length === 0) {
@@ -1513,36 +1617,36 @@
                 const particle = document.createElement('div');
                 particle.className = 'particle';
                 
-                // Random size between 4px and 12px
+            
                 const size = Math.random() * 8 + 4;
                 particle.style.width = size + 'px';
                 particle.style.height = size + 'px';
                 
-                // Random starting position
+                
                 particle.style.left = Math.random() * 100 + '%';
                 
-                // Random animation delay
+                
                 particle.style.animationDelay = Math.random() * 20 + 's';
                 
                 particlesContainer.appendChild(particle);
             }
         }
         
-        // Enhanced showTab function with animations
+        
         function showTabWithAnimation(tabName) {
             const currentTabElement = document.querySelector('.tab-content:not(.hidden)');
             const newTabElement = document.getElementById(tabName + '-tab');
             
             if (currentTabElement && newTabElement) {
-                // Fade out current tab
+                // Fade out
                 currentTabElement.style.opacity = '0';
                 currentTabElement.style.transform = 'translateX(-20px)';
                 
                 setTimeout(() => {
-                    // Hide current tab
+                    
                     currentTabElement.classList.add('hidden');
                     
-                    // Show new tab with animation
+                    
                     newTabElement.classList.remove('hidden');
                     newTabElement.style.opacity = '0';
                     newTabElement.style.transform = 'translateX(20px)';
@@ -1554,7 +1658,7 @@
                     }, 50);
                 }, 200);
             } else {
-                // Fallback to simple show/hide
+                
                 document.querySelectorAll('.tab-content').forEach(tab => {
                     tab.classList.add('hidden');
                 });
@@ -1564,7 +1668,7 @@
             }
         }
         
-        // Add success animation to buttons
+        // ANIMATION
         function addSuccessAnimation(element) {
             element.classList.add('success-animation');
             setTimeout(() => {
@@ -1583,7 +1687,7 @@
                         const progress = (goal.currentAmount / goal.targetAmount) * 100;
                         const daysLeft = Math.ceil((goal.targetDate - new Date()) / (1000 * 60 * 60 * 24));
                         html += `
-                            <div class="goal-card" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: rgba(248, 249, 250, 0.9); backdrop-filter: blur(5px); border-left: 4px solid ${goal.priority === 'high' ? '#dc2626' : goal.priority === 'medium' ? '#ca8a04' : '#16a34a'};">
+                            <div class="goal-card" data-goal-id="${goal.id}" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: rgba(248, 249, 250, 0.9); backdrop-filter: blur(5px); border-left: 4px solid ${goal.priority === 'high' ? '#dc2626' : goal.priority === 'medium' ? '#ca8a04' : '#16a34a'};">
                                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
                                     <h4 style="font-weight: 600; margin: 0;">${goal.name}</h4>
                                     <span style="font-size: 12px; padding: 4px 8px; border-radius: 12px; background: ${goal.priority === 'high' ? '#fee2e2' : goal.priority === 'medium' ? '#fef3c7' : '#dcfce7'}; color: ${goal.priority === 'high' ? '#dc2626' : goal.priority === 'medium' ? '#ca8a04' : '#16a34a'};">
@@ -1737,7 +1841,7 @@
         function showStep(stepNumber) {
             console.log('showStep called with:', stepNumber);
             
-            // Hide all steps
+            
             const step1 = document.getElementById('step1');
             const step2 = document.getElementById('step2');
             const step3 = document.getElementById('step3');
@@ -1746,7 +1850,7 @@
             if (step2) step2.style.display = 'none';
             if (step3) step3.style.display = 'none';
             
-            // Show current step
+            
             const currentStepElement = document.getElementById('step' + stepNumber);
             if (currentStepElement) {
                 currentStepElement.style.display = 'block';
@@ -1755,7 +1859,7 @@
                 console.log('Step element not found:', 'step' + stepNumber);
             }
             
-            // Update progress
+            
             const progress = (stepNumber / 3) * 100;
             const currentStepSpan = document.getElementById('current-step');
             const progressPercent = document.getElementById('progress-percent');
@@ -1765,7 +1869,7 @@
             if (progressPercent) progressPercent.textContent = Math.round(progress) + '%';
             if (progressFill) progressFill.style.width = progress + '%';
             
-            // Update buttons
+            
             const backBtn = document.getElementById('back-btn');
             const nextBtn = document.getElementById('next-btn');
             
@@ -1777,11 +1881,11 @@
             currentStep = 1;
             showStep(1);
             
-            // Test if name input is accessible and make it clickable
+            
             setTimeout(() => {
                 const nameInput = document.getElementById('userName');
                 if (nameInput) {
-                    // Force the input to be clickable and accessible
+                    
                     nameInput.style.pointerEvents = 'auto';
                     nameInput.style.zIndex = '9999';
                     nameInput.style.position = 'relative';
@@ -1790,7 +1894,7 @@
                     nameInput.disabled = false;
                     nameInput.readOnly = false;
                     
-                    // Remove any potential overlays
+                    
                     nameInput.style.pointerEvents = 'auto';
                     
                     nameInput.focus();
@@ -1912,7 +2016,19 @@
         function updateCategoryBudget(categoryId, newBudget) {
             const category = budgetCategories.find(cat => cat.id === categoryId);
             if (category) {
-                category.budgeted = newBudget;
+                category.budgeted = Math.max(0, newBudget); // Ensure non-negative
+                
+                // Update slider max values
+                const spentSlider = document.getElementById(`spent-slider-${categoryId}`);
+                const spentInput = document.getElementById(`spent-input-${categoryId}`);
+                const maxValue = Math.max(category.budgeted, category.spent, 1000);
+                
+                if (spentSlider) {
+                    spentSlider.max = maxValue;
+                }
+                if (spentInput) {
+                    spentInput.max = maxValue;
+                }
                 
                 updateCategoryDisplay(categoryId);
                 updateDashboard();
@@ -1922,7 +2038,50 @@
         function updateCategorySpent(categoryId, newSpent) {
             const category = budgetCategories.find(cat => cat.id === categoryId);
             if (category) {
-                category.spent = newSpent;
+                category.spent = Math.max(0, newSpent); // Ensure non-negative
+                
+                // Sync slider and input values
+                const spentSlider = document.getElementById(`spent-slider-${categoryId}`);
+                const spentInput = document.getElementById(`spent-input-${categoryId}`);
+                
+                if (spentSlider && spentSlider.value != newSpent) {
+                    spentSlider.value = category.spent;
+                }
+                if (spentInput && spentInput.value != newSpent) {
+                    spentInput.value = category.spent;
+                }
+                
+                updateCategoryDisplay(categoryId);
+                updateDashboard();
+            }
+        }
+        
+        function updateCategorySpentFromSlider(categoryId, newSpent) {
+            const category = budgetCategories.find(cat => cat.id === categoryId);
+            if (category) {
+                category.spent = Math.max(0, newSpent);
+                
+                // Update the number input to match slider
+                const spentInput = document.getElementById(`spent-input-${categoryId}`);
+                if (spentInput) {
+                    spentInput.value = category.spent;
+                }
+                
+                updateCategoryDisplay(categoryId);
+                updateDashboard();
+            }
+        }
+        
+        function updateCategorySpentFromInput(categoryId, newSpent) {
+            const category = budgetCategories.find(cat => cat.id === categoryId);
+            if (category) {
+                category.spent = Math.max(0, newSpent);
+                
+                // Update the slider to match input
+                const spentSlider = document.getElementById(`spent-slider-${categoryId}`);
+                if (spentSlider) {
+                    spentSlider.value = category.spent;
+                }
                 
                 updateCategoryDisplay(categoryId);
                 updateDashboard();
@@ -1949,7 +2108,7 @@
                     `;
                 }
                 
- bar
+                // Update progress bar
                 const progressFill = categoryElement.querySelector('.category-progress-fill');
                 if (progressFill) {
                     progressFill.style.width = `${Math.min(progress, 100)}%`;
@@ -1958,6 +2117,28 @@
                 const percentageText = categoryElement.querySelector('.percentage-text');
                 if (percentageText) {
                     percentageText.textContent = `${progress.toFixed(1)}% used`;
+                }
+                
+                // Update slider values and sync them
+                const spentSlider = document.getElementById(`spent-slider-${categoryId}`);
+                const spentInput = document.getElementById(`spent-input-${categoryId}`);
+                const maxValue = Math.max(category.budgeted, category.spent, 1000); // Ensure minimum range
+                
+                if (spentSlider) {
+                    spentSlider.max = maxValue;
+                    spentSlider.value = category.spent;
+                }
+                
+                if (spentInput) {
+                    spentInput.max = maxValue;
+                    spentInput.value = category.spent;
+                }
+                
+                // Update slider labels
+                const sliderLabels = categoryElement.querySelectorAll('.flex.justify-between.text-xs.text-gray-600.mt-1 span');
+                if (sliderLabels.length >= 3) {
+                    sliderLabels[1].textContent = `$${category.spent.toLocaleString()}`;
+                    sliderLabels[2].textContent = `$${maxValue.toLocaleString()}`;
                 }
             }
             
@@ -2050,8 +2231,8 @@
             let score = 0;
             score += Math.min(savingsRate * 0.3, 30); // Savings rate (0-30 points)
             score += Math.max(25 - (debtToIncome * 0.25), 0); // Debt to income (0-25 points)
-            score += 25; // Emergency fund (assume 25 points for now)
-            score += 20; // Budget adherence (assume 20 points for now)
+            score += 25; // Emergency fund 
+            score += 20; // Budget adherence
             
             // Add goal progress bonus (0-10 points)
             if (financialGoals.length > 0) {
@@ -2070,7 +2251,7 @@
             const text = document.getElementById('score-text');
             const message = document.getElementById('score-message');
             
-            const circumference = 2 * Math.PI * 50; // radius = 50
+            const circumference = 2 * Math.PI * 50; // radius = 50 for financial health score
             const offset = circumference - (score / 100) * circumference;
             
             circle.style.strokeDashoffset = offset;
@@ -2304,14 +2485,15 @@
                                        min="0" 
                                        max="${Math.max(category.budgeted, category.spent)}" 
                                        value="${category.spent}"
-                                       oninput="updateCategorySpent('${category.id}', parseInt(this.value))"
+                                       oninput="updateCategorySpentFromSlider('${category.id}', parseInt(this.value))"
+                                       onchange="updateCategorySpentFromSlider('${category.id}', parseInt(this.value))"
                                        id="spent-slider-${category.id}">
                                 <input type="number" 
                                        class="input-number" 
                                        min="0" 
                                        max="${Math.max(category.budgeted, category.spent)}" 
                                        value="${category.spent}"
-                                       oninput="updateCategorySpent('${category.id}', parseInt(this.value))"
+                                       oninput="updateCategorySpentFromInput('${category.id}', parseInt(this.value))"
                                        id="spent-input-${category.id}">
                             </div>
                             <div class="flex justify-between text-xs text-gray-600 mt-1">
@@ -2353,7 +2535,7 @@
             document.getElementById('contribution-value').textContent = `$${monthlyContribution}`;
             document.getElementById('years-value').textContent = `${years} years`;
             
-            // Calculate compound interest
+            // the compound interest calculation formula
             const monthlyRate = 0.07 / 12; // 7% annual return
             const totalMonths = years * 12;
             const totalInvested = monthlyContribution * totalMonths;
